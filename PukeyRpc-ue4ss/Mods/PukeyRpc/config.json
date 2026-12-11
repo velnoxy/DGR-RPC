@@ -1,0 +1,58 @@
+{
+  "enabled": true,
+  "applicationId": "1580963376329130057",
+  "language": "TR",
+  "updateSeconds": 5,
+  "gameProcess": "PUKEY_GODDESS_SHOT_TRICK-Win64-Shipping",
+  "defaultImageKey": "default",
+  "userImageUrl": "",
+  "imageText": "Drunken Goddess Reflux",
+  "uploadUrl": "https://catbox.moe/user/api.php",
+  "showTimestamp": true,
+  "timestampMode": "session",
+  "showIntoxication": true,
+  "showLevel": true,
+  "storeButton": {
+    "enabled": false,
+    "label": "Steam",
+    "url": ""
+  },
+  "templates": {
+    "TR": {
+      "menu": {
+        "details": "Ana menüde",
+        "state": "Pandemonium'a girmeye hazırlanıyor"
+      },
+      "search": {
+        "details": "LEVEL {level} · Pandemonium'da geziniyor",
+        "state": "Round {round}"
+      },
+      "match": {
+        "details": "LEVEL {level} · Femme ile içiyor",
+        "state": "Ben {myIntox}/{myMax} · Femme {femIntox}/{femMax}"
+      },
+      "pause": {
+        "details": "LEVEL {level} · Oyunu duraklattı",
+        "state": "Bir an soluklanıyor"
+      }
+    },
+    "EN": {
+      "menu": {
+        "details": "In the main menu",
+        "state": "Getting ready to enter Pandemonium"
+      },
+      "search": {
+        "details": "LEVEL {level} · Exploring Pandemonium",
+        "state": "Round {round}"
+      },
+      "match": {
+        "details": "LEVEL {level} · Drinking with Femme",
+        "state": "Me {myIntox}/{myMax} · Femme {femIntox}/{femMax}"
+      },
+      "pause": {
+        "details": "LEVEL {level} · Game paused",
+        "state": "Taking a breather"
+      }
+    }
+  }
+}

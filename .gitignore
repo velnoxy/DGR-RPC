@@ -1,0 +1,28 @@
+# build output
+bin/
+obj/
+dist/
+installer/stage/
+installer/payload/
+
+# obsolete: first BepInEx/Unity attempt (the game is Unreal Engine) and the old PowerShell scripts
+/PukeyRpc/
+PukeyRpc-ue4ss/Mods/PukeyRpc/bridge.ps1
+PukeyRpc-ue4ss/Mods/PukeyRpc/settings.ps1
+PukeyRpc-ue4ss/Mods/PukeyRpc/Ayarlar.cmd
+
+# runtime files written by the mod / app
+state.json
+status.json
+state.tmp
+bridge.log
+launcher.txt
+enabled.txt
+*.bak
+
+# the game's artwork is not redistributed here
+assets/
+
+# local notes / tooling
+SUPERPROMPT_SettingsApp.md
+.claude/

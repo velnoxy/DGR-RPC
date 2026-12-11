@@ -1,0 +1,221 @@
+<Window x:Class="PukeyRpcSettings.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DGR RPC" Icon="app.ico" Width="940" Height="660" MinWidth="860" MinHeight="600"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Fg}"
+        FontFamily="Segoe UI" FontSize="13" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Background="{StaticResource Side}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="24,28,24,24">
+                    <TextBlock Text="DGR RPC" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="Discord Rich Presence" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,2,0,0"/>
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Bottom" x:Name="VersionText" Foreground="{StaticResource Muted}" FontSize="11" Margin="24,0,0,18"/>
+                <StackPanel>
+                    <RadioButton x:Name="NavStatus" Style="{StaticResource Nav}" Tag="Durum|Status" IsChecked="True" GroupName="nav" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavLook" Style="{StaticResource Nav}" Tag="Görünüm|Appearance" GroupName="nav" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavTpl" Style="{StaticResource Nav}" Tag="Şablonlar|Templates" GroupName="nav" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavImage" Style="{StaticResource Nav}" Tag="Resim|Image" GroupName="nav" Checked="Nav_Checked"/>
+                    <RadioButton x:Name="NavSetup" Style="{StaticResource Nav}" Tag="Kurulum|Setup" GroupName="nav" Checked="Nav_Checked"/>
+                    <!-- Developer-only: hidden by default, Ctrl+Shift+D reveals it -->
+                    <RadioButton x:Name="NavLog" Style="{StaticResource Nav}" Tag="Günlük|Log" GroupName="nav" Checked="Nav_Checked" Visibility="Collapsed"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="32,28,32,24">
+
+            <!-- STATUS -->
+            <ScrollViewer x:Name="PStatus" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H1}" Tag="Durum|Status"/>
+                    <TextBlock Style="{StaticResource Sub}" Tag="Discord kartının şu anki durumu.|Current state of your Discord card."/>
+
+                    <Border Style="{StaticResource CardBox}">
+                        <CheckBox x:Name="SwMaster" Style="{StaticResource Switch}" Click="Master_Click" FontSize="15" Tag="Rich Presence açık|Rich Presence enabled"/>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBox}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10"><Ellipse x:Name="DotGame" Width="10" Height="10" Fill="{StaticResource Muted}" DockPanel.Dock="Left" Margin="0,0,10,0"/><TextBlock x:Name="LblGame"/></DockPanel>
+                            <DockPanel Margin="0,0,0,10"><Ellipse x:Name="DotBridge" Width="10" Height="10" Fill="{StaticResource Muted}" DockPanel.Dock="Left" Margin="0,0,10,0"/><TextBlock x:Name="LblBridge"/></DockPanel>
+                            <DockPanel><Ellipse x:Name="DotDiscord" Width="10" Height="10" Fill="{StaticResource Muted}" DockPanel.Dock="Left" Margin="0,0,10,0"/><TextBlock x:Name="LblDiscord"/></DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,8" Tag="Kart önizlemesi|Card preview"/>
+                    <Border Background="#2B2D31" CornerRadius="10" Padding="16" HorizontalAlignment="Left" MinWidth="360">
+                        <StackPanel>
+                            <TextBlock Text="PLAYING A GAME" FontSize="11" Foreground="{StaticResource Muted}" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <DockPanel>
+                                <Border Width="72" Height="72" CornerRadius="8" Background="#1E1F22" DockPanel.Dock="Left" Margin="0,0,14,0">
+                                    <Grid>
+                                        <TextBlock x:Name="PvEmoji" Text="🍷" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Image x:Name="PvGameIcon" Stretch="Uniform" Margin="6" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <Image Source="app.ico" Width="26" Height="26" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-8,-8"/>
+                                    </Grid>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Drunken Goddess Reflux" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="PvDetails" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="PvState" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Button x:Name="BtnRestartBridge" Style="{StaticResource AccentBtn}" Click="RestartBridge_Click" Tag="Discord'a yeniden bağlan|Reconnect to Discord"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- APPEARANCE -->
+            <ScrollViewer x:Name="PLook" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H1}" Tag="Görünüm|Appearance"/>
+                    <TextBlock Style="{StaticResource Sub}" Tag="Kartta neler görünsün.|What shows on your card."/>
+
+                    <Border Style="{StaticResource CardBox}">
+                        <StackPanel>
+                            <TextBlock FontWeight="SemiBold" Margin="0,0,0,10" Tag="Dil|Language"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="RbTR" Style="{StaticResource Seg}" Content="Türkçe" GroupName="lang" Click="Lang_Click"/>
+                                <RadioButton x:Name="RbEN" Style="{StaticResource Seg}" Content="English" GroupName="lang" Click="Lang_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBox}">
+                        <StackPanel>
+                            <CheckBox x:Name="SwTime" Style="{StaticResource Switch}" Click="Look_Click" Tag="Geçen süreyi göster|Show elapsed time"/>
+                            <CheckBox x:Name="SwIntox" Style="{StaticResource Switch}" Click="Look_Click" Tag="Maçta sarhoşluk değerlerini göster|Show intoxication during matches"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBox}">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="LblInterval" DockPanel.Dock="Right" Foreground="{StaticResource Muted}"/>
+                                <TextBlock FontWeight="SemiBold" Tag="Güncelleme aralığı|Update interval"/>
+                            </DockPanel>
+                            <Slider x:Name="SlInterval" Minimum="5" Maximum="120" TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,10,0,0" ValueChanged="Interval_Changed"/>
+                            <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,0" Tag="En az 5 saniye. Discord çok sık güncellemeleri atabilir, kart eski kalırsa değeri artır.|Minimum 5 seconds. Discord may drop very frequent updates; raise it if the card lags."/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBox}">
+                        <StackPanel>
+                            <CheckBox x:Name="SwStore" Style="{StaticResource Switch}" Click="Look_Click" Tag="Mağaza butonu göster|Show store button"/>
+                            <TextBlock Margin="0,10,0,4" Foreground="{StaticResource Muted}" Tag="Buton yazısı|Button label"/>
+                            <TextBox x:Name="TbStoreLabel" MaxLength="32" TextChanged="Store_TextChanged"/>
+                            <TextBlock Margin="0,10,0,4" Foreground="{StaticResource Muted}" Text="URL (https://…)"/>
+                            <TextBox x:Name="TbStoreUrl" TextChanged="Store_TextChanged"/>
+                            <TextBlock x:Name="LblStoreErr" Foreground="{StaticResource Bad}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- TEMPLATES -->
+            <ScrollViewer x:Name="PTpl" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H1}" Tag="Şablonlar|Templates"/>
+                    <TextBlock Style="{StaticResource Sub}" Tag="Her ekran için kartın metnini düzenle. Değişkenler oyun verisiyle dolar.|Edit the card text for each screen. Variables fill in with live game data."/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <RadioButton x:Name="RbMenu" Style="{StaticResource Seg}" GroupName="scr" IsChecked="True" Click="Screen_Click" Tag="Ana menü|Main menu"/>
+                        <RadioButton x:Name="RbSearch" Style="{StaticResource Seg}" GroupName="scr" Click="Screen_Click" Tag="Gezinme|Exploring"/>
+                        <RadioButton x:Name="RbMatch" Style="{StaticResource Seg}" GroupName="scr" Click="Screen_Click" Tag="Maç|Match"/>
+                        <RadioButton x:Name="RbPause" Style="{StaticResource Seg}" GroupName="scr" Click="Screen_Click" Tag="Duraklatma|Paused"/>
+                    </StackPanel>
+
+                    <Border Style="{StaticResource CardBox}">
+                        <StackPanel>
+                            <DockPanel><TextBlock x:Name="CntDetails" DockPanel.Dock="Right" Foreground="{StaticResource Muted}"/><TextBlock Foreground="{StaticResource Muted}" Tag="Üst satır|Top line"/></DockPanel>
+                            <TextBox x:Name="TbDetails" MaxLength="128" Margin="0,4,0,12" TextChanged="Tpl_TextChanged" GotKeyboardFocus="Tpl_Focus"/>
+                            <DockPanel><TextBlock x:Name="CntState" DockPanel.Dock="Right" Foreground="{StaticResource Muted}"/><TextBlock Foreground="{StaticResource Muted}" Tag="Alt satır|Bottom line"/></DockPanel>
+                            <TextBox x:Name="TbState" MaxLength="128" Margin="0,4,0,12" TextChanged="Tpl_TextChanged" GotKeyboardFocus="Tpl_Focus"/>
+                            <TextBlock Foreground="{StaticResource Muted}" Margin="0,0,0,6" Tag="Değişken ekle|Insert variable"/>
+                            <WrapPanel x:Name="Chips"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#2B2D31" CornerRadius="10" Padding="16" HorizontalAlignment="Left" MinWidth="360">
+                        <StackPanel>
+                            <TextBlock Text="Drunken Goddess Reflux" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TplPvDetails" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="TplPvState" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="BtnTplReset" Style="{StaticResource Btn}" HorizontalAlignment="Left" Margin="0,14,0,0" Click="TplReset_Click" Tag="Bu ekranı varsayılana döndür|Reset this screen to default"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- IMAGE -->
+            <ScrollViewer x:Name="PImage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H1}" Tag="Resim|Image"/>
+                    <TextBlock Style="{StaticResource Sub}" Tag="Kartta görünecek resmi seç. Seçmezsen varsayılan resim kullanılır.|Pick the image shown on your card. Without one, the default image is used."/>
+
+                    <Border Style="{StaticResource CardBox}">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Left" Width="140" Height="140" CornerRadius="12" Background="#11131A" BorderBrush="{StaticResource Line}" BorderThickness="1" Margin="0,0,20,0" ClipToBounds="True">
+                                <Grid>
+                                    <TextBlock x:Name="ImgPlaceholder" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="10"/>
+                                    <Image x:Name="ImgPreview" Stretch="UniformToFill"/>
+                                </Grid>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="BtnPick" Style="{StaticResource AccentBtn}" Click="Pick_Click" Margin="0,0,10,0" Tag="Resim seç ve yükle|Choose image and upload"/>
+                                    <Button x:Name="BtnImgReset" Style="{StaticResource Btn}" Click="ImgReset_Click" Tag="Varsayılana dön|Reset to default"/>
+                                </StackPanel>
+                                <TextBlock x:Name="LblImgStatus" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource CardBox}" BorderBrush="#4A3F1E">
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Warn}" Tag="Seçtiğin resim catbox.moe sitesine yüklenir. Bağlantıyı bilen herkes görebilir. Resim yalnızca senin Discord kartında kullanılır, başkalarınınkini değiştirmez.|Your image is uploaded to catbox.moe. Anyone with the link can view it. It is only used on your own Discord card and never changes anyone else's."/>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- SETUP -->
+            <ScrollViewer x:Name="PSetup" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H1}" Tag="Kurulum|Setup"/>
+                    <TextBlock Style="{StaticResource Sub}" Tag="Her şeyin yerinde olup olmadığını kontrol eder.|Checks that everything is in place."/>
+                    <Border Style="{StaticResource CardBox}"><StackPanel x:Name="SetupList"/></Border>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="BtnRepair" Style="{StaticResource AccentBtn}" Click="Repair_Click" Margin="0,0,10,0" Tag="Onar|Repair"/>
+                        <Button x:Name="BtnFolder" Style="{StaticResource Btn}" Click="Folder_Click" Tag="Oyun klasörünü seç|Choose game folder"/>
+                    </StackPanel>
+                    <TextBlock x:Name="LblRepair" Margin="0,12,0,0" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- LOG -->
+            <Grid x:Name="PLog" Visibility="Collapsed">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H1}" Tag="Günlük|Log"/>
+                    <TextBlock Style="{StaticResource Sub}" Tag="Köprünün son kayıtları (son 200 satır).|Latest bridge log entries (last 200 lines)."/>
+                </StackPanel>
+                <TextBox x:Name="TbLog" Grid.Row="1" IsReadOnly="True" FontFamily="Consolas" FontSize="12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"/>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0">
+                    <Button Style="{StaticResource Btn}" Click="LogRefresh_Click" Margin="0,0,10,0" Tag="Yenile|Refresh"/>
+                    <Button Style="{StaticResource Btn}" Click="LogCopy_Click" Tag="Kopyala|Copy"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
