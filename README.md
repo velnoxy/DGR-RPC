@@ -18,7 +18,7 @@ Zamanlayıcı oyunun açıldığı andan itibaren işler ve ekran değişince s�
 
 ## Kurulum
 
-1. [Releases](../../releases) sayfasından `DGR RPC Setup.exe` dosyasını indir ve çalıştır.
+1. [Releases](../../releases) sayfasından `DGR-RPC-Setup.exe` dosyasını indir ve çalıştır.
 2. Kurulum Steam klasörünü kendisi bulur (bulamazsa sen seç).
 3. Oyunu aç. Uygulama oyunla birlikte tepsiye gelir, oyun kapanınca kendiliğinden kapanır.
 
@@ -49,7 +49,7 @@ powershell -File installer\build-payload.ps1
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\PukeyRpc.iss
 ```
 
-Çıktı: `dist\DGR RPC Setup.exe`. Uygulamanın `app.ico` dosyası gerekir; kendi ikonunla değiştirebilirsin.
+Çıktı: `dist\DGR RPC Setup.exe` (release dosyası `DGR-RPC-Setup.exe` adıyla yüklenir). Uygulamanın `app.ico` dosyası gerekir; kendi ikonunla değiştirebilirsin.
 
 ## Yapılandırma
 
